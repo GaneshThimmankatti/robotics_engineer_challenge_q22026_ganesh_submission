@@ -1,0 +1,20 @@
+# Part II – VLA Model Integration
+# Install with:  pip install -r requirements.txt
+#
+# lerobot[aloha] pulls in:
+#   - gym-aloha  (registers AlohaTransferCube-v0 and AlohaInsertion-v0)
+#   - dm-control (gym-aloha uses this as its MuJoCo wrapper)
+#   - torch, torchvision
+#   - huggingface_hub / transformers (for from_pretrained)
+lerobot[aloha]
+
+# dm_control 1.0.41 was built against mujoco 3.8.x.
+# mujoco 3.9.0 added flex_bandwidth to MjModel but the Python bindings don't
+# expose it yet, causing dm_control's struct indexer to crash. Pin to 3.8.1.
+mujoco==3.8.1
+
+# pygame is required by gymnasium's HumanRendering wrapper (render_mode="human")
+pygame
+
+# Explicit pins for reproducibility
+numpy>=1.26.0,<2.0

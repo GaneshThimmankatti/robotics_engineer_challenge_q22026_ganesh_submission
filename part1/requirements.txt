@@ -1,0 +1,4 @@
+protobuf==5.28.3
+numpy>=1.19.0,<2.0
+opencv-python>4.11
+ultralytics
